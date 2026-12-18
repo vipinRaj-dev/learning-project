@@ -3,88 +3,189 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>vipinrjdev.work.gd — Main Site</title>
+  <meta name="description" content="Vipin Raj — developer learning cloud and DevOps. Projects, notes and experiments." />
+  <title>Vipin Raj — Developer</title>
   <style>
+    :root {
+      --bg: #fafaf9;
+      --surface: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --line: #e7e5e4;
+      --accent: #4f46e5;
+      --accent-dark: #4338ca;
+      --accent-soft: #eef2ff;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: linear-gradient(135deg, #f8fafc 0%, #e0e7ff 100%);
-      color: #0f172a;
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
-    }
-    .card {
-      max-width: 620px;
-      width: 100%;
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      border-radius: 16px;
-      padding: 40px;
-      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
-    }
-    .badge {
-      display: inline-block;
-      font-size: 12px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: #4338ca;
-      background: #eef2ff;
-      padding: 6px 12px;
-      border-radius: 999px;
-      margin-bottom: 18px;
-    }
-    h1 {
-      font-size: 32px;
-      line-height: 1.2;
-      margin-bottom: 12px;
-    }
-    p {
-      color: #475569;
+      background: var(--bg);
+      color: var(--text);
       line-height: 1.6;
+    }
+    a { color: inherit; }
+    .wrap { max-width: 920px; margin: 0 auto; padding: 0 24px; }
+
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 250, 249, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+    .logo { font-weight: 700; text-decoration: none; letter-spacing: -0.01em; }
+    .logo span { color: var(--accent); }
+    nav a {
+      text-decoration: none; color: var(--muted); font-size: 15px; margin-left: 24px;
+    }
+    nav a:hover { color: var(--text); }
+
+    .hero { padding: 96px 0 72px; }
+    .eyebrow {
+      display: inline-block; font-size: 13px; font-weight: 600; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--accent-dark);
+      background: var(--accent-soft); padding: 6px 12px; border-radius: 999px;
       margin-bottom: 24px;
     }
-    .meta {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 14px 16px;
-      font-size: 14px;
-      color: #334155;
-      margin-bottom: 24px;
+    h1 { font-size: clamp(36px, 6vw, 56px); line-height: 1.1; letter-spacing: -0.03em; margin-bottom: 20px; }
+    h1 em { font-style: normal; color: var(--accent); }
+    .lead { font-size: 19px; color: var(--muted); max-width: 600px; margin-bottom: 32px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; text-decoration: none; font-weight: 600; font-size: 15px;
+      padding: 12px 22px; border-radius: 10px; transition: background .15s, border-color .15s;
     }
-    .meta code {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: #4338ca;
+    .btn.primary { background: var(--accent); color: #fff; }
+    .btn.primary:hover { background: var(--accent-dark); }
+    .btn.ghost { border: 1px solid var(--line); background: var(--surface); }
+    .btn.ghost:hover { border-color: #a8a29e; }
+
+    section { padding: 64px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 28px; letter-spacing: -0.02em; margin-bottom: 8px; }
+    .sub { color: var(--muted); margin-bottom: 32px; }
+
+    .skills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skills span {
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 8px 14px; border-radius: 8px; font-size: 14px; font-weight: 500;
     }
-    a.btn {
-      display: inline-block;
-      text-decoration: none;
-      background: #4338ca;
-      color: #ffffff;
-      font-weight: 600;
-      font-size: 14px;
-      padding: 12px 20px;
-      border-radius: 10px;
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+      padding: 24px; text-decoration: none; display: block;
+      transition: transform .15s, box-shadow .15s, border-color .15s;
     }
-    a.btn:hover { background: #3730a3; }
+    .card:hover { transform: translateY(-2px); border-color: #c7d2fe; box-shadow: 0 10px 30px rgba(79, 70, 229, 0.08); }
+    .card h3 { font-size: 18px; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 15px; }
+    .card .tag { display: inline-block; font-size: 12px; color: var(--accent-dark); font-weight: 600; margin-top: 14px; }
+
+    .stack-note {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px;
+      color: var(--muted); font-size: 15px;
+    }
+    .stack-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px;
+      background: var(--accent-soft); color: var(--accent-dark); padding: 2px 6px; border-radius: 4px;
+    }
+
+    footer { border-top: 1px solid var(--line); padding: 32px 0; color: var(--muted); font-size: 14px; }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; }
+    footer a { text-decoration: none; }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 560px) {
+      nav a { margin-left: 14px; font-size: 14px; }
+      .hero { padding: 64px 0 48px; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <span class="badge">Primary Domain · Port 80</span>
-    <h1>Welcome to vipinrjdev.work.gd</h1>
-    <p>
-      This is the main website served by Nginx from the primary server block.
-      Clean light theme to distinguish it from the subdomain environment.
-    </p>
-    <div class="meta">
-      <div><strong>Server Name:</strong> <code>vipinrjdev.work.gd</code></div>
-      <div><strong>Document Root:</strong> <code>/var/www/vipinrjdev.work.gd/html</code></div>
+  <header class="nav">
+    <div class="wrap">
+      <a class="logo" href="#top">vipin<span>.</span>rj</a>
+      <nav>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </nav>
     </div>
-    <a class="btn" href="http://lab.vipinrjdev.work.gd">Go to Lab Subdomain →</a>
+  </header>
+
+  <main id="top">
+    <div class="wrap">
+      <div class="hero">
+        <span class="eyebrow">Developer · Learning in public</span>
+        <h1>Hi, I'm Vipin. I build things and <em>learn how they run</em>.</h1>
+        <p class="lead">
+          I'm a developer exploring cloud and DevOps: servers, web hosting, and
+          everything between a line of code and a live website.
+        </p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See what I'm working on</a>
+          <a class="btn ghost" href="//lab.vipinrjdev.work.gd">Visit the Lab →</a>
+        </div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <h2>About</h2>
+        <p class="sub">What I'm focused on right now.</p>
+        <div class="skills">
+          <span>Linux</span>
+          <span>Nginx</span>
+          <span>AWS EC2</span>
+          <span>Git &amp; GitHub</span>
+          <span>HTML &amp; CSS</span>
+          <span>DNS</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="wrap">
+        <h2>Projects</h2>
+        <p class="sub">Things I've built while learning.</p>
+        <div class="cards">
+          <a class="card" href="//lab.vipinrjdev.work.gd">
+            <h3>The Lab</h3>
+            <p>A sandbox subdomain for testing configs, routing and small experiments.</p>
+            <span class="tag">lab.vipinrjdev.work.gd →</span>
+          </a>
+          <a class="card" href="https://github.com/vipinRaj-dev/learning-project" target="_blank" rel="noopener">
+            <h3>Nexverse</h3>
+            <p>My learning project: an Nginx setup serving multiple sites from one EC2 server.</p>
+            <span class="tag">View on GitHub →</span>
+          </a>
+        </div>
+
+        <div class="stack-note" style="margin-top:16px">
+          <strong style="color:var(--text)">How this site is hosted:</strong>
+          Nginx on an AWS EC2 instance, with one <code>server</code> block per domain
+          and a config managed through <code>sites-available</code> and <code>sites-enabled</code>.
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="sub">Want to talk code, cloud or collaboration?</p>
+        <div class="actions">
+          <a class="btn primary" href="https://github.com/vipinRaj-dev" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 Vipin Raj</span>
+      <a href="//lab.vipinrjdev.work.gd">lab.vipinrjdev.work.gd</a>
+    </div>
+  </footer>
 </body>
 </html>
