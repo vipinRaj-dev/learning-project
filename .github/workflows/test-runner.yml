@@ -18,6 +18,8 @@ jobs:
           echo "User: $(whoami)"
           echo "Dir:  $(pwd)"
           echo "Time: $(date)"
+          echo "Simulating a failure..."
+          exit 1
 
   second-job:
     # Uncomment the line below to always run after test-runner (sequential)
