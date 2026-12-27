@@ -1,5 +1,14 @@
 #!/bin/bash
 
+if [ $# -ne 3 ]; then
+    echo "Usage: $0 <site_one> <site_two> <site_three>"
+    exit 1
+fi
+
+SITE_ONE=$1
+SITE_TWO=$2
+SITE_THREE=$3
+
 
 port=$(ss -Htuln 'sport=:80')
 echo "port is $port"
@@ -19,5 +28,9 @@ else
     sudo ln -s "$(pwd)/learning-project/shell-script/nginx/sites-available/v-hosts" /etc/nginx/sites-available/v-hosts
     sudo ln -s /etc/nginx/sites-available/v-hosts /etc/nginx/sites-enabled/v-hosts
     echo "link created"
+    sudo systemctl reload nginx
+    curl -I "$SITE_ONE"
+    curl -I "$SITE_TWO"
+    curl -I "$SITE_THREE"
 fi
 fi

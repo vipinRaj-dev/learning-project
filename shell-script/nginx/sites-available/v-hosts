@@ -15,6 +15,6 @@ server {
 server {
     listen 80;
     server_name www.vipinrjdev.work.gd;
-    root /var/www/html;
+    root /home/ubuntu/nexverse/learning-project/shell-script/nginx/sites/default-site;
     index index.html;
 }
