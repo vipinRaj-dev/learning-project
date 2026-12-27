@@ -1,0 +1,20 @@
+server {
+    listen 80;
+    server_name vipinrjdev.work.gd;
+    root /home/ubuntu/nexverse/learning-project/shell-script/nginx/sites/website-1;
+    index index.html;
+}
+
+server {
+    listen 80;
+    server_name lab.vipinrjdev.work.gd;
+    root /home/ubuntu/nexverse/learning-project/shell-script/nginx/sites/website-2;
+    index index.html;
+}
+
+server {
+    listen 80;
+    server_name www.vipinrjdev.work.gd;
+    root /var/www/html;
+    index index.html;
+}

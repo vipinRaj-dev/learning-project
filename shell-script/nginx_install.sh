@@ -16,6 +16,8 @@ if [ -L /etc/nginx/conf.d/http.conf ]; then
     echo "link exist"
 else
     sudo ln -s "$(pwd)/learning-project/shell-script/nginx/conf.d/http.conf" /etc/nginx/conf.d/http.conf
+    sudo ln -s "$(pwd)/learning-project/shell-script/nginx/sites-available/v-hosts" /etc/nginx/sites-available/v-hosts
+    sudo ln -s /etc/nginx/sites-available/v-hosts /etc/nginx/sites-enabled/v-hosts
     echo "link created"
 fi
 fi
