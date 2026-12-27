@@ -1,4 +1,4 @@
-name: Test Self-Hosted Runner
+name: runner-test-pipeline
 
 on:
   push:
@@ -22,10 +22,17 @@ jobs:
   second-job:
     # Uncomment the line below to always run after test-runner (sequential)
     # needs: test-runner
-    runs-on: self-hosted
+    runs-on: linux
 
     steps:
       - name: Run second job check
         run: |
-          echo "Second job is running!"
-          echo "Time: $(date)"
+          echo "Second job is running on Linux runner!"
+          echo "Host:   $(hostname)"
+          echo "User:   $(whoami)"
+          echo "Dir:    $(pwd)"
+          echo "OS:     $(uname -a)"
+          echo "Uptime: $(uptime)"
+          echo "Time:   $(date)"
+          echo "Files:"
+          ls -la
