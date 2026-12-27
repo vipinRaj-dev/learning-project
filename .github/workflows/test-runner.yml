@@ -1,0 +1,31 @@
+name: Test Self-Hosted Runner
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    # Change "self-hosted" to your custom label if you added one during config.sh
+    runs-on: self-hosted
+
+    steps:
+      - name: Check runner details
+        run: |
+          echo "Runner is working!"
+          echo "Host: $(hostname)"
+          echo "User: $(whoami)"
+          echo "Dir:  $(pwd)"
+          echo "Time: $(date)"
+
+  second-job:
+    # Uncomment the line below to always run after test-runner (sequential)
+    # needs: test-runner
+    runs-on: self-hosted
+
+    steps:
+      - name: Run second job check
+        run: |
+          echo "Second job is running!"
+          echo "Time: $(date)"
