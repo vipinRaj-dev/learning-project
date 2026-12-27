@@ -10,7 +10,7 @@ SITE_TWO=$2
 SITE_THREE=$3
 
 
-port=$(ss -Htuln 'sport=:80')
+port=$(ss -Htuln sport = :80)
 echo "port is $port"
 
 if [ -z "$port" ] && [ -z "$(which nginx)" ];
